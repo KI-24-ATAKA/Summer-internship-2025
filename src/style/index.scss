@@ -1,0 +1,8 @@
+@import './fonts';
+@import './colors';
+@import './typography';
+
+body {
+  font-family: $font-family-primary;
+  background-color: $white;
+}
