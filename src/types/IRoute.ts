@@ -1,4 +1,7 @@
+import { FC } from "react";
+
 export interface IRoute {
+    id: string,
     path: string,
-    // TODO: реализовать интерфейс для роута
+    component: FC
 }

@@ -1,5 +1,11 @@
-// в этом файле должны хранится константы для роутов страниц
-// example: export const ROUTE_AUTH = 'auth'
+export const ROUTE_AUTH = 'AUTH';
+export const ROUTE_NEWS = 'NEWS';
+export const ROUTE_POST = 'POST';
+export const ROUTE_PROFILE = 'PROF';
+export const ROUTE_SUBSRIPTIONS = 'SUBS';
 
-// эта строчка обозначает файл модулем, ее нужно удалить, когда появятся константы для роутов
-export {};
+export const AUTH_PATH = '/auth';
+export const NEWS_PATH = '/news';
+export const POST_PATH = '/post';
+export const PROFILE_PATH = '/prof';
+export const SUBSRIPTIONS_PATH = '/subs';

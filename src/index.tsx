@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import {BrowserRouter} from 'react-router';
 import Application from './Application';
 
 const root = ReactDOM.createRoot(
@@ -7,6 +8,8 @@ const root = ReactDOM.createRoot(
 );
 root.render(
     <React.StrictMode>
-        <Application />
+        <BrowserRouter>
+            <Application />
+        </BrowserRouter>
     </React.StrictMode>,
 );
