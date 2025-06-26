@@ -1,7 +1,7 @@
-import { FC } from "react";
+import {FC} from 'react';
 
 export interface IRoute {
     id: string,
     path: string,
-    component: FC
+    component: FC,
 }
