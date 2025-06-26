@@ -2,7 +2,7 @@ import React from 'react';
 import {IRoute} from 'types/IRoute';
 import './Router.scss';
 import routes from 'routes';
-import {Route, Routes} from 'react-router';
+import {Route, Routes} from 'react-router-dom';
 
 interface IRouterProps {
     routes: IRoute[],

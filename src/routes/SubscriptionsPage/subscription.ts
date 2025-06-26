@@ -1,3 +1,3 @@
-import SubscriptionsPage from "./SubscriptionsPage";
+import SubscriptionsPage from './SubscriptionsPage';
 
 export default SubscriptionsPage;
