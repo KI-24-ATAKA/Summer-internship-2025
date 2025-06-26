@@ -2,7 +2,6 @@ import React from 'react';
 import {IRoute} from 'types/IRoute';
 import './Router.scss';
 import routes from 'routes';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import {Route, Routes} from 'react-router';
 
 interface IRouterProps {
