@@ -11,11 +11,11 @@ import {
     SUBSRIPTIONS_PATH,
 } from 'constants/routes';
 import {IRoute} from 'types/IRoute';
-import AuthPage from './AuthPage/auth';
-import NewsPage from './NewsPage/news';
-import PostPage from './PostPage/post';
-import ProfilePage from './ProfilePage/profile';
-import SubscriptionsPage from './SubscriptionsPage/subscription';
+import AuthPage from './AuthPage';
+import NewsPage from './NewsPage';
+import PostPage from './PostPage';
+import ProfilePage from './ProfilePage';
+import SubscriptionsPage from './SubscriptionsPage';
 
 const routes: IRoute[] = [
     {
