@@ -1,0 +1,27 @@
+@import 'style';
+
+.InputFieldConteiner {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 11px 8px;
+  border: 1px solid $element-border-color;
+  box-sizing: border-box;
+  .InputField {
+    outline: none;
+    border: none;
+  }
+  .button-icon {
+    width: 24px;
+    height: 24px;
+  }
+  @media (min-width: 768px){
+      max-width: 540px;
+  }
+} 

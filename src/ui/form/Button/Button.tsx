@@ -4,12 +4,16 @@ import './Button.scss';
 
 interface IButtonProps {
     label: string,
+    handleClick: () => void,
 }
 
-// TODO: реализовать остальной функционал компонента Button
 export default function Button(props: IButtonProps) {
     return (
-        <button className='Button'>
+        <button
+            className='Button'
+            name={props.label}
+            onClick={props.handleClick}
+        >
             {props.label}
         </button>
     );

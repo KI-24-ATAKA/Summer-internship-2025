@@ -9,3 +9,6 @@ export const NEWS_PATH = '/news';
 export const POST_PATH = '/post';
 export const PROFILE_PATH = '/prof';
 export const SUBSRIPTIONS_PATH = '/subs';
+
+export const ROUTE_INDEX = 'INDEX';
+export const INDEX_PATH = '/';
