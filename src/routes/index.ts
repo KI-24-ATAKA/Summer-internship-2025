@@ -8,6 +8,9 @@ import {
     NEWS_PATH,
     POST_PATH,
     PROFILE_PATH,
+    SUBSRIPTIONS_PATH,
+    ROUTE_INDEX,
+    INDEX_PATH,
     SUBSCRIPTIONS_PATH,
 } from 'constants/routes';
 import {IRoute} from 'types/IRoute';
@@ -16,6 +19,7 @@ import NewsPage from './NewsPage';
 import PostPage from './PostPage';
 import ProfilePage from './ProfilePage';
 import SubscriptionsPage from './SubscriptionsPage';
+import IndexPage from './IndexPage';
 
 const routes: IRoute[] = [
     {
@@ -42,6 +46,11 @@ const routes: IRoute[] = [
         id: ROUTE_SUBSCRIPTIONS,
         path: SUBSCRIPTIONS_PATH,
         component: SubscriptionsPage,
+    },
+    {
+        id: ROUTE_INDEX,
+        path: INDEX_PATH,
+        component: IndexPage,
     },
 ];
 
