@@ -8,6 +8,9 @@ import {
     NEWS_PATH,
     POST_PATH,
     PROFILE_PATH,
+    SUBSRIPTIONS_PATH,
+    ROUTE_INDEX,
+    INDEX_PATH,
     SUBSCRIPTIONS_PATH,
 } from 'constants/routes';
 import {IRoute} from 'types/IRoute';
