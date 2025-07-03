@@ -36,7 +36,7 @@ export default function InputField(props: InputProp) {
                     className='button-icon'
                     onClick={handleClear}
                 >
-                    <IoMdClose size={24} />
+                    <IoMdClose size={40} />
                 </button>
             )}
         </div>

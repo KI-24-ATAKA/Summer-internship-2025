@@ -4,6 +4,7 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
+  align-items: center;
   gap: 8px;
   width: 100%;
   max-width: 320px;
@@ -13,13 +14,24 @@
   padding: 11px 8px;
   border: 1px solid $element-border-color;
   box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
   .InputField {
     outline: none;
     border: none;
+    font-size: 16px;
+    gap: 4px;
+    width: 100%;
+    height: 24px;
   }
   .button-icon {
     width: 24px;
     height: 24px;
+    background: none;
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
   @media (min-width: 768px){
       max-width: 540px;
