@@ -3,14 +3,12 @@ import {
     ROUTE_NEWS,
     ROUTE_POST,
     ROUTE_PROFILE,
-    ROUTE_SUBSRIPTIONS,
+    ROUTE_SUBSCRIPTIONS,
     AUTH_PATH,
     NEWS_PATH,
     POST_PATH,
     PROFILE_PATH,
-    SUBSRIPTIONS_PATH,
-    ROUTE_INDEX,
-    INDEX_PATH,
+    SUBSCRIPTIONS_PATH,
 } from 'constants/routes';
 import {IRoute} from 'types/IRoute';
 import AuthPage from './AuthPage';
@@ -42,8 +40,8 @@ const routes: IRoute[] = [
         component: ProfilePage,
     },
     {
-        id: ROUTE_SUBSRIPTIONS,
-        path: SUBSRIPTIONS_PATH,
+        id: ROUTE_SUBSCRIPTIONS,
+        path: SUBSCRIPTIONS_PATH,
         component: SubscriptionsPage,
     },
     {
