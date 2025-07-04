@@ -26,7 +26,6 @@ export default function InputField(props: InputFieldProps) {
             props.onChange(event);
         }
     };
-
     const handleClear = () => {
         props.setFieldValue!(props.name!, '');
         inputRef.current?.focus();
