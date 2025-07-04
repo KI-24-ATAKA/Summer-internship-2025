@@ -1,6 +1,9 @@
 import React from 'react';
 import Button from 'ui/form/Button';
 import InputField from 'ui/form/InputField';
+import TextField from 'ui/form/TextField';
+import FileField from 'ui/form/FileField';
+
 import './IndexPage.scss';
 
 export default function IndexPage() {
@@ -8,13 +11,19 @@ export default function IndexPage() {
         <div className='IndexPage'>
             <Button
                 label='кнопка'
-                handleClick={() => console.log('Click')} // eslint-disable-line no-console
+                handleClick={() => {}}
             />
             <br />
             <InputField
                 label='Тест'
                 type='text'
             />
+            <br />
+            <TextField
+                label='kafspfask'
+            />
+            <br />
+            <FileField />
         </div>
     );
 }
