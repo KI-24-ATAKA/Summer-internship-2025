@@ -8,4 +8,4 @@ export const AUTH_PATH = '/auth';
 export const NEWS_PATH = '/news';
 export const POST_PATH = '/post';
 export const PROFILE_PATH = '/profile';
-export const SUBSCRIPTIONS_PATH = '/subscriotions';
+export const SUBSRIPTIONS_PATH = '/subscriptions';
