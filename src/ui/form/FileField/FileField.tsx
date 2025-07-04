@@ -36,9 +36,6 @@ export default function FileField(props: IFileFieldProps) {
             fileInputRef.current.value = '';
         }
     };
-    const handleClick = () => {
-        fileInputRef.current?.click();
-    };
     return (
         <label
             htmlFor="file-upload-input"
