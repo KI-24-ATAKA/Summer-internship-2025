@@ -1,71 +1,71 @@
 @import 'style';
 
 .FileFieldConteiner {
+	flex-direction: row;
+	display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  min-height: 64px;
+  border-radius: 12px;
+  border: 1px solid $element-border-color;
+  margin-left: auto;
+  margin-right: auto;
+  .UploadPlaceholder {
     display: flex;
     flex-direction: row;
+    font-size: 16px;
+    gap: 8px;
     align-items: center;
     justify-content: center;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 320px;
-    min-height: 64px;
-    border-radius: 12px;
-    border: 1px solid $element-border-color;
-    margin-left: auto;
-    margin-right: auto;
-    .UploadPlaceholder {
-        display: flex;
-        flex-direction: row;
-        font-size: 16px;
-        gap: 8px;
-        align-items: center;
-        justify-content: center;
-        .UploadIcon {
-            color: $text-color;
-        }
-        .UploadText {
-            color: $text-color;
-            font-weight: normal;
-        }
+    .UploadIcon {
+      color: $text-color;
     }
-    .UploadedFile {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            padding: 8px;
-            gap: 16px;
-            flex-grow: 1;
-        .FilePreview {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            .ImagePreview {
-                height: 48px;
-                width: 48px;
-                border-radius: 8px;
-            }
-        }
-        .FileName {
-            font-size: 14px;
-            color: $link-color;
-            font-weight: normal;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            text-align: left;
-            flex-grow: 1;
-        }
-        .RemoveFileButton {
-            height: 24px;
-            width: 24px;
-            background: none;
-            border: none;
-            outline: none;
-            justify-self: right;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: $text-color;
-        }
+    .UploadText {
+      color: $text-color;
+      font-weight: normal;
     }
+  }
+  .UploadedFile {
+  	display: flex;
+  	flex-direction: row;
+  	align-items: center;
+  	padding: 8px;
+  	gap: 16px;
+  	flex-grow: 1;
+  	.FilePreview {
+  	  display: flex;
+  	  justify-content: center;
+  	  align-items: center;
+  	  .ImagePreview {
+  	    height: 48px;
+        width: 48px;
+        border-radius: 8px;
+	    }
+  	}
+  	.FileName {
+  	  font-size: 14px;
+  	  color: $link-color;
+  	  font-weight: normal;
+  	  white-space: nowrap;
+  	  overflow: hidden;
+  	  text-overflow: ellipsis;
+  	  text-align: left;
+  	  flex-grow: 1;
+  	}
+  	.RemoveFileButton {
+  	  height: 24px;
+  	  width: 24px;
+  	  background: none;
+  	  border: none;
+  	  outline: none;
+  	  justify-self: right;
+  	  display: flex;
+  	  justify-content: center;
+  	  align-items: center;
+  	  color: $text-color;
+  	}
+	}
 }
