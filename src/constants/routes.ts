@@ -10,5 +10,5 @@ export const POST_PATH = '/post';
 export const PROFILE_PATH = '/profile';
 export const SUBSCRIPTIONS_PATH = '/subscriptions';
 
-export const ROUTE_INDEX = "INDEX";
-export const INDEX_PATH = "/";
+export const ROUTE_INDEX = 'INDEX';
+export const INDEX_PATH = '/';
