@@ -19,6 +19,7 @@ import PostPage from './PostPage';
 import ProfilePage from './ProfilePage';
 import SubscriptionsPage from './SubscriptionsPage';
 import IndexPage from './IndexPage';
+import IndexPage from './IndexPage';
 
 const routes: IRoute[] = [
     {
@@ -45,6 +46,11 @@ const routes: IRoute[] = [
         id: ROUTE_SUBSCRIPTIONS,
         path: SUBSCRIPTIONS_PATH,
         component: SubscriptionsPage,
+    },
+    {
+        id: ROUTE_INDEX,
+        path: INDEX_PATH,
+        component: IndexPage,
     },
     {
         id: ROUTE_INDEX,
