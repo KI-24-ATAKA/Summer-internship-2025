@@ -19,7 +19,6 @@ import PostPage from './PostPage';
 import ProfilePage from './ProfilePage';
 import SubscriptionsPage from './SubscriptionsPage';
 import IndexPage from './IndexPage';
-import IndexPage from './IndexPage';
 
 const routes: IRoute[] = [
     {
