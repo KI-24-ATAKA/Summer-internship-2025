@@ -6,6 +6,7 @@ import './InputField.scss';
 interface InputProp {
     label: string,
     value?: string,
+    placeholder: string,
     type: string,
 }
 
@@ -27,7 +28,7 @@ export default function InputField(props: InputProp) {
                 ref={inputRef}
                 className='input-field'
                 type={props.type}
-                placeholder={props.label}
+                placeholder={props.placeholder}
                 value={inputValue}
                 onChange={handleChange}
             />

@@ -27,11 +27,12 @@ export default function IndexPage() {
             <Button
                 label='Опубликовать пост'
                 handleClick={() => {}}
-                variant='outline'
+                variant='fill'
             />
             <br />
             <InputField
                 label='Тест'
+                placeholder='Placeholder'
                 type='text'
             />
             <br />
@@ -39,7 +40,9 @@ export default function IndexPage() {
                 label='kafspfask'
             />
             <br />
-            <FileField />
+            <FileField
+                label='Текст'
+            />
             <br />
             {token ?? error}
         </div>

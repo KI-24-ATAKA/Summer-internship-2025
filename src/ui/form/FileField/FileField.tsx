@@ -5,6 +5,7 @@ import './FileField.scss';
 
 interface IFileFieldProps {
     initialFile?: File | string,
+    label: string,
 }
 
 export default function FileField(props: IFileFieldProps) {
@@ -38,40 +39,40 @@ export default function FileField(props: IFileFieldProps) {
     };
     return (
         <label
-            htmlFor="file-upload-input"
-            className="FileField"
+            htmlFor='file-upload-input'
+            className='FileField'
         >
             <input
-                type="file"
-                id="file-upload-input"
+                type='file'
+                id='file-upload-input'
                 ref={fileInputRef}
                 onChange={handleFileChange}
                 style={{display: 'none'}}
-                accept="image/*"
+                accept='image/*'
             />
             {file || previewUrl ? (
-                <div className="file-field-uploaded-file">
-                    <div className="file-field-file-preview">
+                <div className='file-field-uploaded-file'>
+                    <div className='file-field-file-preview'>
                         {previewUrl && (
                             <img
                                 src={previewUrl}
-                                alt="Предварительный просмотр изображения"
-                                className="file-field-image-preview"
+                                alt='Предварительный просмотр изображения'
+                                className='file-field-image-preview'
                             />
                         )}
-                        {!previewUrl && <div className="PlaceholderImage" />}
+                        {!previewUrl && <div className='PlaceholderImage' />}
                     </div>
-                    <span className="file-field-file-name">{file ? file.name : 'error'}</span>
+                    <span className='file-field-file-name'>{file ? file.name : 'error'}</span>
                     <button
-                        className="file-field-remove-file-button"
+                        className='file-field-remove-file-button'
                         onClick={handleRemoveFile}
                     >
                         <FiX />
                     </button>
                 </div>
             ) : (
-                <div className="file-field-placeholder">
-                    <FiUpload className="file-field-upload-icon" />
+                <div className='file-field-placeholder'>
+                    <FiUpload className='file-field-upload-icon' />
                     <span className='file-field-upload-text'>Нажмите для загрузки</span>
                 </div>
             )}
