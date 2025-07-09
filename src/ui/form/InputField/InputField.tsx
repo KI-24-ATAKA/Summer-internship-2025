@@ -11,6 +11,8 @@ interface InputProp {
 
 export default function InputField(props: InputProp) {
     const [inputValue, setInputValue] = React.useState(props.value || '');
+    const [error, setError] = React.useState<boolean>(false);
+
     const inputRef = React.useRef<HTMLInputElement>(null);
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setInputValue(event.target.value);
@@ -20,10 +22,10 @@ export default function InputField(props: InputProp) {
         inputRef.current?.focus();
     };
     return (
-        <div className='InputFieldConteiner'>
+        <div className={`InputField ${error ? '--error' : ''}`}>
             <input
                 ref={inputRef}
-                className='InputField'
+                className='input-field'
                 type={props.type}
                 placeholder={props.label}
                 value={inputValue}
@@ -32,7 +34,7 @@ export default function InputField(props: InputProp) {
             {inputValue && (
                 <button
                     type='button'
-                    className='ButtonIcon'
+                    className='input-field-remove-button'
                     onClick={handleClear}
                 >
                     <IoMdClose size={40} />

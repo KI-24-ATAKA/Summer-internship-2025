@@ -40,10 +40,10 @@ export default function TextField(props: ITextFieldProps) {
     }, [textContent, adjustHeight]);
 
     return (
-        <div className='TextFieldConteiner'>
+        <div className='TextField'>
             <textarea
                 ref={contentRef}
-                className='TextField'
+                className='text-field-area'
                 value={textContent}
                 placeholder='Введите текст'
                 onChange={handleChange}
@@ -52,7 +52,7 @@ export default function TextField(props: ITextFieldProps) {
             {textContent && (
                 <button
                     type='button'
-                    className='ButtonIcon'
+                    className='text-field-remove-button'
                     onClick={handleClear}
                 >
                     <IoMdClose />

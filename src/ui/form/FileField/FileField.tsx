@@ -39,7 +39,7 @@ export default function FileField(props: IFileFieldProps) {
     return (
         <label
             htmlFor="file-upload-input"
-            className="FileFieldConteiner"
+            className="FileField"
         >
             <input
                 type="file"
@@ -50,29 +50,29 @@ export default function FileField(props: IFileFieldProps) {
                 accept="image/*"
             />
             {file || previewUrl ? (
-                <div className="UploadedFile">
-                    <div className="FilePreview">
+                <div className="file-field-uploaded-file">
+                    <div className="file-field-file-preview">
                         {previewUrl && (
                             <img
                                 src={previewUrl}
                                 alt="Предварительный просмотр изображения"
-                                className="ImagePreview"
+                                className="file-field-image-preview"
                             />
                         )}
                         {!previewUrl && <div className="PlaceholderImage" />}
                     </div>
-                    <span className="FileName">{file ? file.name : 'error'}</span>
+                    <span className="file-field-file-name">{file ? file.name : 'error'}</span>
                     <button
-                        className="RemoveFileButton"
+                        className="file-field-remove-file-button"
                         onClick={handleRemoveFile}
                     >
                         <FiX />
                     </button>
                 </div>
             ) : (
-                <div className="UploadPlaceholder">
-                    <FiUpload className="UploadIcon" />
-                    <span className='UploadText'>Нажмите для загрузки</span>
+                <div className="file-field-placeholder">
+                    <FiUpload className="file-field-upload-icon" />
+                    <span className='file-field-upload-text'>Нажмите для загрузки</span>
                 </div>
             )}
         </label>
