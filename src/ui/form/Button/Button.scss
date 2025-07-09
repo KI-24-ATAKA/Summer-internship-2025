@@ -1,10 +1,7 @@
 @import 'style';
 
 .Button {
-  border: none; 
   outline: none;
-  background-color: $primary;
-  color: $white;
   padding: 16px 12px;
   border-radius: 12px;
   width: 100%;
@@ -12,7 +9,23 @@
   height: 56px;
   font-size: 18px;
   box-sizing: border-box;
-  @media (min-width: 768px){
+  font-family: inherit;
+  font-weight: 600;
+  &:disabled {
+    background-color: $light-gray;
+    border: none;
+  }
+  &.--outline {
+    background: none;
+    border: 1px solid $primary;
+    color: $primary;
+  }
+  &.--fill {
+    border: none; 
+    background-color: $primary;
+    color: $white;
+  }
+  @media (min-width: $min-width-desktop-version){
     max-width: 540px;
   }
 }

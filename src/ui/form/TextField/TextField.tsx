@@ -38,7 +38,7 @@ export default function TextField(props: ITextFieldProps) {
     }, [props.value, adjustHeight]);
 
     return (
-        <div className='TextFieldConteiner'>
+        <div className='TextField'>
             <textarea
                 ref={contentRef}
                 className='TextField'
@@ -50,7 +50,7 @@ export default function TextField(props: ITextFieldProps) {
             {props.value && (
                 <button
                     type='button'
-                    className='ButtonIcon'
+                    className='text-field-remove-button'
                     onClick={handleClear}
                 >
                     <IoMdClose />

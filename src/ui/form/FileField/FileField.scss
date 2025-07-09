@@ -1,6 +1,6 @@
 @import 'style';
 
-.FileFieldConteiner {
+.FileField {
 	flex-direction: row;
 	display: flex;
 	align-self: left;
@@ -20,42 +20,44 @@
     gap: 8px;
     align-items: center;
     justify-content: center;
-    .UploadIcon {
+    .file-field-upload-icon {
       color: $text-color;
     }
-    .UploadText {
+    .file-field-upload-text {
       color: $text-color;
-      font-weight: normal;
+			font-weight: 400;
+			font-family: inherit;
     }
   }
-  .UploadedFile {
+  .file-field-uploaded-file {
   	display: flex;
   	flex-direction: row;
   	align-items: center;
   	padding: 8px;
   	gap: 16px;
   	flex-grow: 1;
-  	.FilePreview {
+  	.file-field-file-preview {
   	  display: flex;
   	  justify-content: center;
   	  align-items: center;
-  	  .ImagePreview {
-  	    height: 48px;
-        width: 48px;
-        border-radius: 8px;
-	    }
+			.file-field-image-preview {
+					height: 48px;
+					width: 48px;
+					border-radius: 8px;
+			}
   	}
-  	.FileName {
+  	.file-field-file-name {
   	  font-size: 14px;
   	  color: $link-color;
-  	  font-weight: normal;
+  	  font-weight: 400;
+			font-family: inherit;
   	  white-space: nowrap;
   	  overflow: hidden;
   	  text-overflow: ellipsis;
   	  text-align: left;
   	  flex-grow: 1;
   	}
-  	.RemoveFileButton {
+  	.file-field-remove-file-button {
   	  height: 24px;
   	  width: 24px;
   	  background: none;

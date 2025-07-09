@@ -36,7 +36,7 @@ export default function InputField(props: InputFieldProps) {
         inputRef.current?.focus();
     };
     return (
-        <div className='InputFieldConteiner'>
+        <div className={`InputField ${error ? '--error' : ''}`}>
             <input
                 ref={inputRef}
                 className='InputField'

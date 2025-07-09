@@ -8,6 +8,20 @@ import API from 'api';
 import './IndexPage.scss';
 
 export default function IndexPage() {
+    const [token, setToken] = React.useState<string | null>(null);
+    const [error, setError] = React.useState<string | null>(null);
+    React.useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const response = await API.login('test_user@mail.com', 'test');
+                setToken(response.data.accessToken);
+            } catch (err) {
+                setError('Ошибка при входе');
+            }
+        };
+
+        fetchData();
+    }, []);
     return (
         <div className='IndexPage'>
             Index Page
