@@ -37,8 +37,8 @@ export default function FileField(props: IFileFieldProps) {
     };
     return (
         <label
-            htmlFor="file-upload-input"
-            className="FileField"
+            htmlFor='file-upload-input'
+            className='FileField'
         >
             <input
                 type="file"
@@ -47,7 +47,7 @@ export default function FileField(props: IFileFieldProps) {
                 name={props.name}
                 onChange={handleChange}
                 style={{display: 'none'}}
-                accept="image/*"
+                accept='image/*'
             />
             {props.value ? (
                 <div className="UploadedFile">
@@ -70,8 +70,8 @@ export default function FileField(props: IFileFieldProps) {
                     </button>
                 </div>
             ) : (
-                <div className="file-field-placeholder">
-                    <FiUpload className="file-field-upload-icon" />
+                <div className='file-field-placeholder'>
+                    <FiUpload className='file-field-upload-icon' />
                     <span className='file-field-upload-text'>Нажмите для загрузки</span>
                 </div>
             )}
