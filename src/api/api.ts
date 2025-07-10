@@ -11,6 +11,9 @@ class API {
             password,
         });
     }
+    saveToken(accessToken: string) {
+        localStorage.setItem('accessToken', accessToken);
+    }
 }
 
 export default new API();
