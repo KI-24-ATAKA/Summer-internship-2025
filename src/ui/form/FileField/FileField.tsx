@@ -50,29 +50,29 @@ export default function FileField(props: IFileFieldProps) {
                 accept='image/*'
             />
             {props.value ? (
-                <div className="UploadedFile">
-                    <div className="FilePreview">
+                <div className='file-field__uploaded-file'>
+                    <div className='file-field__file-preview'>
                         {props.value && (
                             <img
                                 src={props.value}
-                                alt="Предварительный просмотр изображения"
-                                className="file-field-image-preview"
+                                alt='Предварительный просмотр изображения'
+                                className='file-field__image-preview'
                             />
                         )}
                         {!props.value && <div className="PlaceholderImage" />}
                     </div>
-                    <span className="FileName">{fileName ?? 'Ваш файл'}</span>
+                    <span className='file-field__file-name'>{fileName ?? 'Ваш файл'}</span>
                     <button
-                        className="RemoveFileButton"
+                        className='file-field__remove-file-button'
                         onClick={handleRemove}
                     >
                         <FiX />
                     </button>
                 </div>
             ) : (
-                <div className='file-field-placeholder'>
-                    <FiUpload className='file-field-upload-icon' />
-                    <span className='file-field-upload-text'>Нажмите для загрузки</span>
+                <div className='file-field__placeholder'>
+                    <FiUpload className='file-field__upload-icon' />
+                    <span className='file-field__upload-text'>Нажмите для загрузки</span>
                 </div>
             )}
         </label>
