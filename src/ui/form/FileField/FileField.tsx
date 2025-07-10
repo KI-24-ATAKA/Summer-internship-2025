@@ -40,7 +40,7 @@ export default function FileField(props: IFileFieldProps) {
     return (
         <label
             htmlFor='file-upload-input'
-            className='FileField'
+            className='file-field'
         >
             <input
                 type='file'
@@ -51,29 +51,29 @@ export default function FileField(props: IFileFieldProps) {
                 accept='image/*'
             />
             {file || previewUrl ? (
-                <div className='file-field-uploaded-file'>
-                    <div className='file-field-file-preview'>
+                <div className='file-field__uploaded-file'>
+                    <div className='file-field__file-preview'>
                         {previewUrl && (
                             <img
                                 src={previewUrl}
                                 alt='Предварительный просмотр изображения'
-                                className='file-field-image-preview'
+                                className='file-field__image-preview'
                             />
                         )}
                         {!previewUrl && <div className='PlaceholderImage' />}
                     </div>
-                    <span className='file-field-file-name'>{file ? file.name : 'error'}</span>
+                    <span className='file-field__file-name'>{file ? file.name : 'error'}</span>
                     <button
-                        className='file-field-remove-file-button'
+                        className='file-field__remove-file-button'
                         onClick={handleRemoveFile}
                     >
                         <FiX />
                     </button>
                 </div>
             ) : (
-                <div className='file-field-placeholder'>
-                    <FiUpload className='file-field-upload-icon' />
-                    <span className='file-field-upload-text'>Нажмите для загрузки</span>
+                <div className='file-field__placeholder'>
+                    <FiUpload className='file-field__upload-icon' />
+                    <span className='file-field__upload-text'>Нажмите для загрузки</span>
                 </div>
             )}
         </label>

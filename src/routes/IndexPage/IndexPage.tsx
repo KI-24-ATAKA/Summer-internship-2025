@@ -27,13 +27,15 @@ export default function IndexPage() {
             <Button
                 label='Опубликовать пост'
                 handleClick={() => {}}
-                variant='fill'
+                variant='outline'
+                isDisabled={false}
             />
             <br />
             <InputField
                 label='Тест'
                 placeholder='Placeholder'
                 type='text'
+                isError={false}
             />
             <br />
             <TextField

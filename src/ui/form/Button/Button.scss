@@ -1,6 +1,6 @@
 @import 'style';
 
-.Button {
+.button {
   outline: none;
   padding: 16px 12px;
   border-radius: 12px;
@@ -15,17 +15,17 @@
     background-color: $light-gray;
     border: none;
   }
-  &.--outline {
+  &.button--outline {
     background: none;
     border: 1px solid $primary;
     color: $primary;
   }
-  &.--fill {
+  &.button--fill {
     border: none; 
     background-color: $primary;
     color: $white;
   }
-  @media (min-width: $min-width-desktop-version){
+  @media (min-width: $tablet-width){
     max-width: 540px;
   }
 }

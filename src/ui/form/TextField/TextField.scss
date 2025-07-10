@@ -38,7 +38,7 @@
     justify-content: center;
     align-items: center;
     }
-    @media (min-width: $min-width-desktop-version) {
+    @media (min-width: $tablet-width) {
         max-width: 812px;
     }
 }

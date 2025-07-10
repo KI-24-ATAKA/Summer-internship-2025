@@ -1,4 +1,5 @@
 import React from 'react';
+import clsx from 'clsx';
 import {IoMdClose} from 'react-icons/io';
 
 import './InputField.scss';
@@ -8,11 +9,11 @@ interface InputProp {
     value?: string,
     placeholder: string,
     type: string,
+    isError: boolean,
 }
 
 export default function InputField(props: InputProp) {
     const [inputValue, setInputValue] = React.useState(props.value || '');
-    const [error, setError] = React.useState<boolean>(false);
 
     const inputRef = React.useRef<HTMLInputElement>(null);
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -22,11 +23,17 @@ export default function InputField(props: InputProp) {
         setInputValue('');
         inputRef.current?.focus();
     };
+    const classes = clsx(
+        {
+            'input-field': true,
+            'input-field--error': props.isError,
+        },
+    );
     return (
-        <div className={`InputField ${error ? '--error' : ''}`}>
+        <div className={classes}>
             <input
                 ref={inputRef}
-                className='input-field'
+                className='input-field__input'
                 type={props.type}
                 placeholder={props.placeholder}
                 value={inputValue}
@@ -35,7 +42,7 @@ export default function InputField(props: InputProp) {
             {inputValue && (
                 <button
                     type='button'
-                    className='input-field-remove-button'
+                    className='input-field__remove-button'
                     onClick={handleClear}
                 >
                     <IoMdClose size={40} />
