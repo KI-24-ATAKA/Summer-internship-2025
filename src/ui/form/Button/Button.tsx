@@ -6,15 +6,15 @@ import './Button.scss';
 interface IButtonProps {
     label: string,
     handleClick: () => void,
-    variant?: 'fill' | 'outline',
-    isDisabled: boolean,
+    variant: 'fill' | 'outline',
+    isDisabled?: boolean,
 }
 
 export default function Button(props: IButtonProps) {
     const classes = clsx(
         {
-            button: true,
-            [`button--${props.variant}`]: !props.isDisabled && props.variant,
+            Button: true,
+            [`Button--${props.variant}`]: !props.isDisabled && props.variant,
         },
     );
     return (

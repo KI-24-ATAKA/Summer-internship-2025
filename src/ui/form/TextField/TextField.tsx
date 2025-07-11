@@ -9,50 +9,50 @@ interface ITextFieldProps {
 }
 
 export default function TextField(props: ITextFieldProps) {
-    const [textContent, setContent] = React.useState(props.value || '');
-    const contentRef = React.useRef<HTMLTextAreaElement>(null);
+    const [value, setValue] = React.useState(props.value || '');
+    const valueRef = React.useRef<HTMLTextAreaElement>(null);
 
     const handleChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        setContent(event.target.value);
+        setValue(event.target.value);
     };
 
     const handleClear = () => {
-        setContent('');
-        contentRef.current?.focus();
+        setValue('');
+        valueRef.current?.focus();
     };
 
     const adjustHeight = React.useCallback(() => {
-        if (contentRef.current) {
-            contentRef.current.style.height = 'auto';
-            contentRef.current.style.height = `${contentRef.current.scrollHeight}px`;
+        if (valueRef.current) {
+            valueRef.current.style.height = 'auto';
+            valueRef.current.style.height = `${valueRef.current.scrollHeight}px`;
         }
     }, []);
 
     React.useEffect(() => {
-        if (props.value !== undefined && props.value !== textContent) {
-            setContent(props.value);
+        if (props.value !== undefined && props.value !== value) {
+            setValue(props.value);
         }
         adjustHeight();
-    }, [props.value, adjustHeight, textContent]);
+    }, [props.value, adjustHeight, value]);
 
     React.useEffect(() => {
         adjustHeight();
-    }, [textContent, adjustHeight]);
+    }, [value, adjustHeight]);
 
     return (
         <div className='TextField'>
             <textarea
-                ref={contentRef}
-                className='text-field-area'
-                value={textContent}
+                ref={valueRef}
+                className='TextField__area'
+                value={value}
                 placeholder='Введите текст'
                 onChange={handleChange}
                 onInput={adjustHeight}
             />
-            {textContent && (
+            {value && (
                 <button
                     type='button'
-                    className='text-field-remove-button'
+                    className='TextField__remove-button'
                     onClick={handleClear}
                 >
                     <IoMdClose />

@@ -9,40 +9,43 @@ interface InputProp {
     value?: string,
     placeholder: string,
     type: string,
-    isError: boolean,
+    isError?: boolean,
 }
 
 export default function InputField(props: InputProp) {
-    const [inputValue, setInputValue] = React.useState(props.value || '');
+    const [value, setValue] = React.useState(props.value || '');
 
     const inputRef = React.useRef<HTMLInputElement>(null);
+
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setInputValue(event.target.value);
+        setValue(event.target.value);
     };
+
     const handleClear = () => {
-        setInputValue('');
+        setValue('');
         inputRef.current?.focus();
     };
+
     const classes = clsx(
         {
-            'input-field': true,
-            'input-field--error': props.isError,
+            InputField: true,
+            'InputField--error': props.isError,
         },
     );
     return (
         <div className={classes}>
             <input
                 ref={inputRef}
-                className='input-field__input'
+                className='InputField__input'
                 type={props.type}
                 placeholder={props.placeholder}
-                value={inputValue}
+                value={value}
                 onChange={handleChange}
             />
-            {inputValue && (
+            {value && (
                 <button
                     type='button'
-                    className='input-field__remove-button'
+                    className='InputField__remove-button'
                     onClick={handleClear}
                 >
                     <IoMdClose size={40} />

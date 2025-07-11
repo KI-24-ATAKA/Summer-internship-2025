@@ -1,6 +1,6 @@
 @import 'style';
 
-.file-field {
+.FileField {
 	flex-direction: row;
 	display: flex;
   align-items: center;
@@ -13,40 +13,40 @@
   border: 1px solid $element-border-color;
   margin-left: auto;
   margin-right: auto;
-  .file-field__placeholder {
+  &__placeholder {
     display: flex;
     flex-direction: row;
     font-size: 16px;
     gap: 8px;
     align-items: center;
     justify-content: center;
-    .file-field__upload-icon {
-      color: $text-color;
-    }
-    .file-field__upload-text {
-      color: $text-color;
+		.FileField__upload-icon {
+			color: $text-color;
+		}
+		.FileField__upload-text {
+			color: $text-color;
 			font-weight: 400;
 			font-family: inherit;
-    }
+		}
   }
-  .file-field__uploaded-file {
+  &__uploaded-file {
   	display: flex;
   	flex-direction: row;
   	align-items: center;
   	padding: 8px;
   	gap: 16px;
   	flex-grow: 1;
-  	.file-field__file-preview {
+  	.FileField__file-preview {
   	  display: flex;
   	  justify-content: center;
   	  align-items: center;
-			.file-field__image-preview {
+			.FileField__image-preview {
 					height: 48px;
 					width: 48px;
 					border-radius: 8px;
 			}
   	}
-  	.file-field__file-name {
+  	.FileField__file-name {
   	  font-size: 14px;
   	  color: $link-color;
   	  font-weight: 400;
@@ -57,7 +57,7 @@
   	  text-align: left;
   	  flex-grow: 1;
   	}
-  	.file-field__remove-file-button {
+  	.FileField__remove-file-button {
   	  height: 24px;
   	  width: 24px;
   	  background: none;

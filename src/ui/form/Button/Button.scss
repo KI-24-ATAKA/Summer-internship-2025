@@ -1,6 +1,6 @@
 @import 'style';
 
-.button {
+.Button {
   outline: none;
   padding: 16px 12px;
   border-radius: 12px;
@@ -15,12 +15,12 @@
     background-color: $light-gray;
     border: none;
   }
-  &.button--outline {
+  &--outline {
     background: none;
     border: 1px solid $primary;
     color: $primary;
   }
-  &.button--fill {
+  &--fill {
     border: none; 
     background-color: $primary;
     color: $white;

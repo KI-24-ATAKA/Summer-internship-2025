@@ -51,11 +51,6 @@ const routes: IRoute[] = [
         path: INDEX_PATH,
         component: IndexPage,
     },
-    {
-        id: ROUTE_INDEX,
-        path: INDEX_PATH,
-        component: IndexPage,
-    },
 ];
 
 export default routes;

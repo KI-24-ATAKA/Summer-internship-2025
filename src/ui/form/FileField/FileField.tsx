@@ -12,6 +12,7 @@ export default function FileField(props: IFileFieldProps) {
     const [file, setFile] = React.useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
     const fileInputRef = React.useRef<HTMLInputElement>(null);
+
     React.useEffect(() => {
         if (props.initialFile) {
             if (props.initialFile instanceof File) {
@@ -23,6 +24,7 @@ export default function FileField(props: IFileFieldProps) {
             }
         }
     }, [props.initialFile]);
+
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFile = event.target.files && event.target.files[0];
         if (selectedFile) {
@@ -30,6 +32,7 @@ export default function FileField(props: IFileFieldProps) {
             setPreviewUrl(URL.createObjectURL(selectedFile));
         }
     };
+
     const handleRemoveFile = () => {
         setFile(null);
         setPreviewUrl(null);
@@ -40,7 +43,7 @@ export default function FileField(props: IFileFieldProps) {
     return (
         <label
             htmlFor='file-upload-input'
-            className='file-field'
+            className='FileField'
         >
             <input
                 type='file'
@@ -51,29 +54,28 @@ export default function FileField(props: IFileFieldProps) {
                 accept='image/*'
             />
             {file || previewUrl ? (
-                <div className='file-field__uploaded-file'>
-                    <div className='file-field__file-preview'>
+                <div className='FileField__uploaded-file'>
+                    <div className='FileField__file-preview'>
                         {previewUrl && (
                             <img
                                 src={previewUrl}
                                 alt='Предварительный просмотр изображения'
-                                className='file-field__image-preview'
+                                className='FileField__image-preview'
                             />
                         )}
-                        {!previewUrl && <div className='PlaceholderImage' />}
                     </div>
-                    <span className='file-field__file-name'>{file ? file.name : 'error'}</span>
+                    <span className='FileField__file-name'>{file ? file.name : 'error'}</span>
                     <button
-                        className='file-field__remove-file-button'
+                        className='FileField__remove-file-button'
                         onClick={handleRemoveFile}
                     >
                         <FiX />
                     </button>
                 </div>
             ) : (
-                <div className='file-field__placeholder'>
-                    <FiUpload className='file-field__upload-icon' />
-                    <span className='file-field__upload-text'>Нажмите для загрузки</span>
+                <div className='FileField__placeholder'>
+                    <FiUpload className='FileField__upload-icon' />
+                    <span className='FileField__upload-text'>Нажмите для загрузки</span>
                 </div>
             )}
         </label>
