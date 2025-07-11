@@ -9,8 +9,9 @@ export interface InputFieldProps {
     label: string,
     value?: string,
     name: string,
+    placeholder: string,
     type: string,
-    isError: boolean,
+    isError?: boolean,
     onChange?: FormikHandlers['handleChange'],
     onBlur?: FormikHandlers['handleBlur'],
     setFieldValue?: (field: string, value: string) => void,
@@ -28,6 +29,7 @@ export default function InputField(props: InputFieldProps) {
             props.onChange(event);
         }
     };
+
     const handleClear = () => {
         props.setFieldValue!(props.name!, '');
         inputRef.current?.focus();
@@ -37,20 +39,20 @@ export default function InputField(props: InputFieldProps) {
         setShowPassword(prev => !prev);
         inputRef.current?.focus();
     };
+
     const classes = clsx(
         {
-            'input-field': true,
-            'input-field--error': props.isError,
+            InputField: true,
+            'InputField--error': props.isError,
         },
     );
     return (
         <div className={classes}>
             <input
                 ref={inputRef}
-                className='InputField'
-                name={props.name}
+                className='InputField__input'
                 type={inputType}
-                placeholder={props.label}
+                placeholder={props.placeholder}
                 value={props.value}
                 onChange={handleChange}
                 onBlur={props.onBlur}
@@ -58,7 +60,7 @@ export default function InputField(props: InputFieldProps) {
             {props.value && (
                 <button
                     type='button'
-                    className='ButtonIcon'
+                    className='InputField__remove-button'
                     onClick={isPasswordField ? handleShowPassword : handleClear}
                 >
                     {isPasswordField

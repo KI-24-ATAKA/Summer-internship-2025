@@ -16,7 +16,7 @@
   box-sizing: border-box;
   margin-left: auto;
   margin-right: auto;
-  .input-field {
+  &__input {
     outline: none;
     border: none;
     font-size: 16px;
@@ -30,7 +30,7 @@
       color: $element-placeholder-color;
     }
   }
-  .input-field-remove-button {
+  &__remove-button {
     width: 24px;
     height: 24px;
     background: none;
@@ -40,7 +40,7 @@
     justify-content: center;
     align-items: center;
   }
-  &.--error {
+  &--error {
     border-color: $danger;
   }
   @media (min-width: $tablet-width){
