@@ -3,13 +3,13 @@ import {IoMdClose} from 'react-icons/io';
 
 import './InputField.scss';
 
-interface InputProp {
+export interface InputFieldProps {
     label: string,
     value?: string,
     type: string,
 }
 
-export default function InputField(props: InputProp) {
+export default function InputField(props: InputFieldProps) {
     const [inputValue, setInputValue] = React.useState(props.value || '');
     const inputRef = React.useRef<HTMLInputElement>(null);
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {

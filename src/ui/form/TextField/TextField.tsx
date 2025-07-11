@@ -3,7 +3,7 @@ import {IoMdClose} from 'react-icons/io';
 
 import './TextField.scss';
 
-interface ITextFieldProps {
+export interface ITextFieldProps {
     label: string,
     value?: string,
 }

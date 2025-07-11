@@ -3,7 +3,7 @@ import {FiUpload, FiX} from 'react-icons/fi';
 
 import './FileField.scss';
 
-interface IFileFieldProps {
+export interface IFileFieldProps {
     initialFile?: File | string,
 }
 

@@ -2,17 +2,27 @@ import React from 'react';
 
 import './Button.scss';
 
-interface IButtonProps {
+export interface IButtonProps {
+    type: 'button',
     label: string,
     handleClick: () => void,
 }
 
-export default function Button(props: IButtonProps) {
+interface ISumbitButtonProps {
+    type: 'submit',
+    label: string,
+    handleClick: null,
+}
+
+export type ButtonPros = IButtonProps | ISumbitButtonProps;
+
+export default function Button(props: ButtonPros) {
     return (
         <button
+            type={props.type}
             className='Button'
             name={props.label}
-            onClick={props.handleClick}
+            onClick={props.handleClick ?? undefined}
         >
             {props.label}
         </button>
