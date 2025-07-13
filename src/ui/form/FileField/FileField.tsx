@@ -5,6 +5,8 @@ import './FileField.scss';
 
 export interface IFileFieldProps {
     initialFile?: File | string,
+    label: string,
+    name: string,
 }
 
 export default function FileField(props: IFileFieldProps) {

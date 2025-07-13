@@ -15,20 +15,27 @@ export default function IndexPage() {
     return (
         <div className='IndexPage'>
             <Button
+                type='button'
                 label='кнопка'
-                handleClick={() => {}}
+                name='faaaas'
+                onClick={() => {}}
             />
             <br />
             <InputField
                 label='Тест'
+                name='afafaf'
                 type='text'
             />
             <br />
             <TextField
                 label='kafspfask'
+                name='afsaf'
             />
             <br />
-            <FileField />
+            <FileField
+                label='fasf'
+                name='afafad'
+            />
             <br />
             {token}
         </div>

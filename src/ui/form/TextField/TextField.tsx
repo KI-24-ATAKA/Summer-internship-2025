@@ -6,6 +6,7 @@ import './TextField.scss';
 export interface ITextFieldProps {
     label: string,
     value?: string,
+    name: string,
 }
 
 export default function TextField(props: ITextFieldProps) {

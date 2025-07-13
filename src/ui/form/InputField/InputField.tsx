@@ -6,6 +6,7 @@ import './InputField.scss';
 export interface InputFieldProps {
     label: string,
     value?: string,
+    name: string,
     type: string,
 }
 
