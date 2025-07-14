@@ -5,7 +5,6 @@ import './Button.scss';
 interface IButtonProps {
     type: 'button' | 'submit',
     label: string,
-    name: string,
 }
 export interface IDefaultButtonProps extends IButtonProps {
     type: 'button',

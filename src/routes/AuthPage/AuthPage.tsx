@@ -36,7 +36,6 @@ export default function AuthPage() {
                 submitButtonProps={
                     {
                     type: 'submit',
-                    name: 'd=adadafd',
                     label: 'Войти',
                     }
                 }

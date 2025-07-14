@@ -6,18 +6,22 @@ import './InputField.scss';
 export interface InputFieldProps {
     label: string,
     value?: string,
-    name: string,
+    name?: string,
     type: string,
+    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void,
+    onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void,
+    setFieldValue?: (name: string, value: string) => void,
 }
 
 export default function InputField(props: InputFieldProps) {
-    const [inputValue, setInputValue] = React.useState(props.value || '');
     const inputRef = React.useRef<HTMLInputElement>(null);
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setInputValue(event.target.value);
+        if (props.onChange) {
+            props.onChange(event);
+        }
     };
     const handleClear = () => {
-        setInputValue('');
+        props.setFieldValue!(props.name!, '');
         inputRef.current?.focus();
     };
     return (
@@ -25,12 +29,14 @@ export default function InputField(props: InputFieldProps) {
             <input
                 ref={inputRef}
                 className='InputField'
+                name={props.name}
                 type={props.type}
                 placeholder={props.label}
-                value={inputValue}
+                value={props.value}
                 onChange={handleChange}
+                onBlur={props.onBlur}
             />
-            {inputValue && (
+            {props.value && (
                 <button
                     type='button'
                     className='ButtonIcon'

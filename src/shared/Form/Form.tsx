@@ -20,8 +20,8 @@ export default function Form(props: IFormProps) {
         onSubmit: props.onSubmit,
     });
     return (
-        <form>
-            <div>
+        <form className='Form'>
+            <div className='Form__fields'>
                 {props.components.map((UI) => UIConteiner(UI))}
             </div>
             <Button {...props.submitButtonProps} />

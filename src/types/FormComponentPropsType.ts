@@ -10,17 +10,17 @@ interface IFormButtonProps {
 
 interface IFormInputFieldProps {
     type: 'InputField',
-    componentProps: InputFieldProps,
+    componentProps: InputFieldProps & {name: string},
 }
 
 interface IFormFileFieldProps {
     type: 'FileField',
-    componentProps: IFileFieldProps,
+    componentProps: IFileFieldProps & {name: string},
 }
 
 interface IFormTextFieldProps {
     type: 'TextField',
-    componentProps: ITextFieldProps,
+    componentProps: ITextFieldProps & {name: string},
 }
 
 export type FormComponentPropsType = IFormButtonProps | IFormFileFieldProps | IFormTextFieldProps | IFormInputFieldProps;

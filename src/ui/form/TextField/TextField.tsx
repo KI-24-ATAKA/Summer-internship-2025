@@ -6,19 +6,21 @@ import './TextField.scss';
 export interface ITextFieldProps {
     label: string,
     value?: string,
-    name: string,
+    name?: string,
+    onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void,
+    onBlur?: (e: React.FocusEvent<HTMLTextAreaElement>) => void,
+    setFieldValue?: (name: string, value: string) => void,
 }
 
 export default function TextField(props: ITextFieldProps) {
-    const [textContent, setContent] = React.useState(props.value || '');
     const contentRef = React.useRef<HTMLTextAreaElement>(null);
 
     const handleChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        setContent(event.target.value);
+        if(props.onChange) {
+            props.onChange(event.target.value);
+        }
     };
-
     const handleClear = () => {
-        setContent('');
         contentRef.current?.focus();
     };
 
@@ -34,23 +36,23 @@ export default function TextField(props: ITextFieldProps) {
             setContent(props.value);
         }
         adjustHeight();
-    }, [props.value, adjustHeight, textContent]);
+    }, [props.value, adjustHeight]);
 
     React.useEffect(() => {
         adjustHeight();
-    }, [textContent, adjustHeight]);
+    }, [props.value, adjustHeight]);
 
     return (
         <div className='TextFieldConteiner'>
             <textarea
                 ref={contentRef}
                 className='TextField'
-                value={textContent}
+                value={props.value}
                 placeholder='Введите текст'
                 onChange={handleChange}
                 onInput={adjustHeight}
             />
-            {textContent && (
+            {props.value && (
                 <button
                     type='button'
                     className='ButtonIcon'

@@ -17,7 +17,6 @@ export default function IndexPage() {
             <Button
                 type='button'
                 label='кнопка'
-                name='faaaas'
                 onClick={() => {}}
             />
             <br />
@@ -34,7 +33,6 @@ export default function IndexPage() {
             <br />
             <FileField
                 label='fasf'
-                name='afafad'
             />
             <br />
             {token}
