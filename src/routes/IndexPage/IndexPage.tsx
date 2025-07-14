@@ -4,10 +4,6 @@ import InputField from 'ui/form/InputField';
 import TextField from 'ui/form/TextField';
 import FileField from 'ui/form/FileField';
 import API from 'api';
-<<<<<<< HEAD
-import API from 'api';
-=======
->>>>>>> d0714cd546a6f527c7b916d2ee0ac602fd79c654
 
 import './IndexPage.scss';
 
@@ -36,7 +32,9 @@ export default function IndexPage() {
                 label='kafspfask'
             />
             <br />
-            <FileField />
+            <FileField
+                label='Test'
+            />
             <br />
             {token}
         </div>
