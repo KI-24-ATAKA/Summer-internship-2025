@@ -8,10 +8,6 @@ import API from 'api';
 import './IndexPage.scss';
 
 export default function IndexPage() {
-    const [token, setToken] = React.useState(null);
-    API.login('test_user@mail.com', 'test').then(response => {
-        setToken(response.data.accessToken);
-    });
     return (
         <div className='IndexPage'>
             <Button
@@ -35,7 +31,6 @@ export default function IndexPage() {
                 label='fasf'
             />
             <br />
-            {token}
         </div>
     );
 }

@@ -1,6 +1,8 @@
 import React from 'react';
 import Form from 'shared/Form';
+import API from 'api';
 import './AuthPage.scss';
+import api from 'api/api';
 
 export default function AuthPage() {
     return (
@@ -32,7 +34,11 @@ export default function AuthPage() {
                         },
                     ]
                 }
-                onSubmit={() => {}}
+                onSubmit={({email, password}: { email: string, password: string, }) => {
+                    API.login(email, password).then(response => {
+                        API.saveToken(response.data.accessToken);
+                    });
+                }}
                 submitButtonProps={
                     {
                     type: 'submit',

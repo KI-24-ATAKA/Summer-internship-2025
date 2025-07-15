@@ -1,25 +1,28 @@
 import React from 'react';
 import {IoMdClose} from 'react-icons/io';
+import {FormikHandlers} from 'formik';
 
 import './InputField.scss';
 
 export interface InputFieldProps {
     label: string,
     value?: string,
-    name?: string,
+    name: string,
     type: string,
-    onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void,
-    onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void,
-    setFieldValue?: (name: string, value: string) => void,
+    onChange?: FormikHandlers['handleChange'],
+    onBlur?: FormikHandlers['handleBlur'],
+    setFieldValue?: (field: string, value: string) => void,
 }
 
 export default function InputField(props: InputFieldProps) {
     const inputRef = React.useRef<HTMLInputElement>(null);
+
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (props.onChange) {
             props.onChange(event);
         }
     };
+
     const handleClear = () => {
         props.setFieldValue!(props.name!, '');
         inputRef.current?.focus();

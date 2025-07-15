@@ -6,7 +6,7 @@ import './TextField.scss';
 export interface ITextFieldProps {
     label: string,
     value?: string,
-    name?: string,
+    name: string,
     onChange?: (e: React.ChangeEvent<HTMLTextAreaElement>) => void,
     onBlur?: (e: React.FocusEvent<HTMLTextAreaElement>) => void,
     setFieldValue?: (name: string, value: string) => void,
@@ -16,11 +16,13 @@ export default function TextField(props: ITextFieldProps) {
     const contentRef = React.useRef<HTMLTextAreaElement>(null);
 
     const handleChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        if(props.onChange) {
-            props.onChange(event.target.value);
+        if (props.onChange) {
+            props.onChange(event);
         }
     };
+
     const handleClear = () => {
+        props.setFieldValue!(props.name, '');
         contentRef.current?.focus();
     };
 
@@ -30,13 +32,6 @@ export default function TextField(props: ITextFieldProps) {
             contentRef.current.style.height = `${contentRef.current.scrollHeight}px`;
         }
     }, []);
-
-    React.useEffect(() => {
-        if (props.value !== undefined && props.value !== textContent) {
-            setContent(props.value);
-        }
-        adjustHeight();
-    }, [props.value, adjustHeight]);
 
     React.useEffect(() => {
         adjustHeight();
