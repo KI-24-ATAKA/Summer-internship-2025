@@ -1,5 +1,5 @@
 import React from 'react';
-import {FormikValues, useFormik} from 'formik';
+import {useFormik} from 'formik';
 import {ISubmitButtonProps} from 'ui/form/Button/Button';
 import Button from 'ui/form/Button';
 import {FormComponentPropsType} from 'types/FormComponentPropsType';
@@ -57,6 +57,19 @@ export default function Form(props: IFormProps) {
                                     }}
                                 />
                             );
+                        case 'FileField':
+                            return (
+                                <UIConteiner
+                                    type={UI.type}
+                                    componentProps={{
+                                        ...UI.componentProps,
+                                        value: formik.values[UI.componentProps.name],
+                                        setFieldValue: formik.setFieldValue,
+                                    }}
+                                />
+                            );
+                        case 'Button':
+                            return <UIConteiner {...UI} />;
                         default:
                             return null;
                 }

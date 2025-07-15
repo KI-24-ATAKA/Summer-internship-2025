@@ -2,7 +2,6 @@ import React from 'react';
 import Form from 'shared/Form';
 import API from 'api';
 import './AuthPage.scss';
-import api from 'api/api';
 
 export default function AuthPage() {
     return (

@@ -4,37 +4,35 @@ import {FiUpload, FiX} from 'react-icons/fi';
 import './FileField.scss';
 
 export interface IFileFieldProps {
-    initialFile?: File | string,
-    label: string,
+    value?: string,
+    name: string,
+    label?: string,
+    setFieldValue?: (name: string, value: string) => void,
 }
 
 export default function FileField(props: IFileFieldProps) {
-    const [file, setFile] = React.useState<File | null>(null);
-    const [previewUrl, setPreviewUrl] = React.useState<string | null>(null);
-    const fileInputRef = React.useRef<HTMLInputElement>(null);
-    React.useEffect(() => {
-        if (props.initialFile) {
-            if (props.initialFile instanceof File) {
-                setFile(props.initialFile);
-                setPreviewUrl(URL.createObjectURL(props.initialFile));
-            } else if (typeof props.initialFile === 'string') {
-                setPreviewUrl(props.initialFile);
-                setFile(null);
-            }
-        }
-    }, [props.initialFile]);
-    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const [fileName, setFileName] = React.useState<string | null>(null);
+    const inputRef = React.useRef<HTMLInputElement>(null);
+
+    const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const selectedFile = event.target.files && event.target.files[0];
         if (selectedFile) {
-            setFile(selectedFile);
-            setPreviewUrl(URL.createObjectURL(selectedFile));
+            const reader = new FileReader();
+
+            reader.onloadend = () => {
+                const base64String = reader.result as string;
+                props.setFieldValue?.(props.name, base64String);
+                setFileName(selectedFile.name);
+            };
+
+            reader.readAsDataURL(selectedFile);
         }
     };
-    const handleRemoveFile = () => {
-        setFile(null);
-        setPreviewUrl(null);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = '';
+
+    const handleRemove = () => {
+        props.setFieldValue!(props.name, '');
+        if (inputRef.current) {
+            inputRef.current.value = '';
         }
     };
     return (
@@ -45,27 +43,28 @@ export default function FileField(props: IFileFieldProps) {
             <input
                 type="file"
                 id="file-upload-input"
-                ref={fileInputRef}
-                onChange={handleFileChange}
+                ref={inputRef}
+                name={props.name}
+                onChange={handleChange}
                 style={{display: 'none'}}
                 accept="image/*"
             />
-            {file || previewUrl ? (
+            {props.value ? (
                 <div className="UploadedFile">
                     <div className="FilePreview">
-                        {previewUrl && (
+                        {props.value && (
                             <img
-                                src={previewUrl}
+                                src={props.value}
                                 alt="Предварительный просмотр изображения"
                                 className="ImagePreview"
                             />
                         )}
-                        {!previewUrl && <div className="PlaceholderImage" />}
+                        {!props.value && <div className="PlaceholderImage" />}
                     </div>
-                    <span className="FileName">{file ? file.name : 'error'}</span>
+                    <span className="FileName">{fileName ?? 'Ваш файл'}</span>
                     <button
                         className="RemoveFileButton"
-                        onClick={handleRemoveFile}
+                        onClick={handleRemove}
                     >
                         <FiX />
                     </button>

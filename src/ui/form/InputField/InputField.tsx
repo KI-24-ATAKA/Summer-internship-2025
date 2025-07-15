@@ -1,5 +1,5 @@
 import React from 'react';
-import {IoMdClose} from 'react-icons/io';
+import {IoMdClose, IoMdEye, IoMdEyeOff} from 'react-icons/io';
 import {FormikHandlers} from 'formik';
 
 import './InputField.scss';
@@ -15,7 +15,11 @@ export interface InputFieldProps {
 }
 
 export default function InputField(props: InputFieldProps) {
+    const [showPassword, setShowPassword] = React.useState(false);
     const inputRef = React.useRef<HTMLInputElement>(null);
+
+    const isPasswordField = props.type === 'password';
+    const inputType = isPasswordField && showPassword ? 'text' : props.type;
 
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         if (props.onChange) {
@@ -27,13 +31,18 @@ export default function InputField(props: InputFieldProps) {
         props.setFieldValue!(props.name!, '');
         inputRef.current?.focus();
     };
+
+    const handleShowPassword = () => {
+        setShowPassword(prev => !prev);
+        inputRef.current?.focus();
+    };
     return (
         <div className='InputFieldConteiner'>
             <input
                 ref={inputRef}
                 className='InputField'
                 name={props.name}
-                type={props.type}
+                type={inputType}
                 placeholder={props.label}
                 value={props.value}
                 onChange={handleChange}
@@ -43,9 +52,13 @@ export default function InputField(props: InputFieldProps) {
                 <button
                     type='button'
                     className='ButtonIcon'
-                    onClick={handleClear}
+                    onClick={isPasswordField ? handleShowPassword : handleClear}
                 >
-                    <IoMdClose size={40} />
+                    {isPasswordField
+                        ? showPassword
+                            ? <IoMdEyeOff size={24} />
+                            : <IoMdEye size={24} />
+                        : <IoMdClose size={24} />}
                 </button>
             )}
         </div>

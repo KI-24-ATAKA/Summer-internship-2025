@@ -3,6 +3,7 @@
 .UIConteiner {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   width: 100%;
   max-width: 320px;
   height: 100%;
@@ -12,7 +13,6 @@
   &__label {
     color: $text-color;
     justify-self: center;
-    align-self: left;
     font-family: inherit;
     font-size: 16px;
     font-weight: 400;

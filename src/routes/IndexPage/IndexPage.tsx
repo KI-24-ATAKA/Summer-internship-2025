@@ -10,27 +10,7 @@ import './IndexPage.scss';
 export default function IndexPage() {
     return (
         <div className='IndexPage'>
-            <Button
-                type='button'
-                label='кнопка'
-                onClick={() => {}}
-            />
-            <br />
-            <InputField
-                label='Тест'
-                name='afafaf'
-                type='text'
-            />
-            <br />
-            <TextField
-                label='kafspfask'
-                name='afsaf'
-            />
-            <br />
-            <FileField
-                label='fasf'
-            />
-            <br />
+            Index Page
         </div>
     );
 }
