@@ -9,9 +9,13 @@ import './IndexPage.scss';
 
 export default function IndexPage() {
     const [token, setToken] = React.useState(null);
-    API.login('test_user@mail.com', 'test').then(response => {
-        setToken(response.data.accessToken);
-    });
+
+    React.useEffect(() => {
+        API.login('test_user@mail.com', 'test').then((response) => {
+            setToken(response.data.accessToken);
+        });
+    }, []);
+
     return (
         <div className='IndexPage'>
             <Button
