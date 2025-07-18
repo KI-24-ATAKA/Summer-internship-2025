@@ -25,7 +25,7 @@
     background-color: $primary;
     color: $white;
   }
-  @media (min-width: $min-width-desktop-version){
+  @media (min-width: $tablet-width){
     max-width: 540px;
   }
 }

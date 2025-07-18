@@ -30,6 +30,7 @@ export default function InputField(props: InputFieldProps) {
         }
     };
 
+
     const handleClear = () => {
         props.setFieldValue!(props.name!, '');
         inputRef.current?.focus();
@@ -39,6 +40,13 @@ export default function InputField(props: InputFieldProps) {
         setShowPassword(prev => !prev);
         inputRef.current?.focus();
     };
+
+    const classes = clsx(
+        {
+            InputField: true,
+            'InputField--error': props.isError,
+        },
+    );
 
     const classes = clsx(
         {

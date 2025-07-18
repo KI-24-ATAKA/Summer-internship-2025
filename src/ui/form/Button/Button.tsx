@@ -10,6 +10,7 @@ interface IButtonProps {
     isDisabled: boolean,
     handleClick: () => void,
 }
+
 export interface IDefaultButtonProps extends IButtonProps {
     type: 'button',
     onClick: () => void,
