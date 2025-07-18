@@ -25,31 +25,37 @@ const routes: IRoute[] = [
         id: ROUTE_AUTH,
         path: AUTH_PATH,
         component: AuthPage,
+        isNeedAuth: false,
     },
     {
         id: ROUTE_NEWS,
         path: NEWS_PATH,
         component: NewsPage,
+        isNeedAuth: true,
     },
     {
         id: ROUTE_POST,
         path: POST_PATH,
         component: PostPage,
+        isNeedAuth: true,
     },
     {
         id: ROUTE_PROFILE,
         path: PROFILE_PATH,
         component: ProfilePage,
+        isNeedAuth: true,
     },
     {
         id: ROUTE_SUBSRIPTIONS,
         path: SUBSRIPTIONS_PATH,
         component: SubscriptionsPage,
+        isNeedAuth: true,
     },
     {
         id: ROUTE_INDEX,
         path: INDEX_PATH,
         component: IndexPage,
+        isNeedAuth: true,
     },
 ];
 
