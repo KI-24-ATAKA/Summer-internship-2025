@@ -55,37 +55,40 @@ export default function AuthPage() {
 
     return (
         <div className='AuthPage'>
-            <div className='AuthPage__logo'>
-                <img
-                    src='/logo.svg'
-                    alt='logo'
+            <div className='AuthPage__gradient-animation' />
+            <div className='AuthPage__content'>
+                <div className='AuthPage__logo'>
+                    <img
+                        src='/logo.svg'
+                        alt='logo'
+                    />
+                </div>
+                <div className='AuthPage__form-toggle'>
+                    <button
+                        className={`AuthPage__form-badge ${formType === 'Login' ? 'AuthPage__form-badge--active' : ''}`}
+                        onClick={() => setFormType('Login')}
+                    >
+                        Авторизация
+                    </button>
+                    <button
+                        className={`AuthPage__form-badge ${formType === 'Registration' ? 'AuthPage__form-badge--active' : ''}`}
+                        onClick={() => setFormType('Registration')}
+                    >
+                        Регистрация
+                    </button>
+                </div>
+                <Form
+                    initialValue={initialValue}
+                    components={formFields}
+                    onSubmit={handleSubmit}
+                    submitButtonProps={
+                        {
+                        type: 'submit',
+                        label: 'Войти',
+                        }
+                    }
                 />
             </div>
-            <div className='AuthPage__form-toggle'>
-                <button
-                    className={`AuthPage__form-badge ${formType === 'Login' ? 'AuthPage__form-badge--active' : ''}`}
-                    onClick={() => setFormType('Login')}
-                >
-                    Авторизация
-                </button>
-                <button
-                    className={`AuthPage__form-badge ${formType === 'Registration' ? 'AuthPage__form-badge--active' : ''}`}
-                    onClick={() => setFormType('Registration')}
-                >
-                    Регистрация
-                </button>
-            </div>
-            <Form
-                initialValue={initialValue}
-                components={formFields}
-                onSubmit={handleSubmit}
-                submitButtonProps={
-                    {
-                    type: 'submit',
-                    label: 'Войти',
-                    }
-                }
-            />
         </div>
     );
 }

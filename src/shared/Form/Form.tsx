@@ -76,6 +76,8 @@ export default function Form(props: IFormProps) {
             })}
             </div>
             <Button {...props.submitButtonProps} />
+            <br />
+            <div className='Form__end-margin' />
         </form>
     );
 }
