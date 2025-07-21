@@ -20,7 +20,8 @@ export default function AuthPage() {
                             componentProps: {
                                 type: 'text',
                                 name: 'email',
-                                label: 'тест',
+                                label: 'Email',
+                                placeholder: 'Введите email',
                             },
                         },
                         {
@@ -28,7 +29,8 @@ export default function AuthPage() {
                             componentProps: {
                                 type: 'password',
                                 name: 'password',
-                                label: 'тест',
+                                label: 'Пароль',
+                                placeholder: 'Введите пароль',
                             },
                         },
                     ]
@@ -40,8 +42,8 @@ export default function AuthPage() {
                 }}
                 submitButtonProps={
                     {
-                    type: 'submit',
-                    label: 'Войти',
+                        label: 'Войти',
+                        type: 'submit',
                     }
                 }
             />

@@ -7,13 +7,12 @@ interface IButtonProps {
     type: 'button' | 'submit',
     label: string,
     variant?: 'fill' | 'outline',
-    isDisabled: boolean,
-    handleClick: () => void,
+    isDisabled?: boolean,
 }
 
 export interface IDefaultButtonProps extends IButtonProps {
     type: 'button',
-    onClick: () => void,
+    handleClick: () => void,
 }
 
 export interface ISubmitButtonProps extends IButtonProps {
@@ -27,12 +26,13 @@ export default function Button(props: (IDefaultButtonProps | ISubmitButtonProps)
             [`Button--${props.variant}`]: !props.isDisabled && props.variant,
         },
     );
+
     return (
         <button
             className={classes}
             name={props.label}
             disabled={props.isDisabled}
-            onClick={props.handleClick}
+            onClick={props.type === 'button' ? props.handleClick : undefined}
         >
             {props.label}
         </button>
