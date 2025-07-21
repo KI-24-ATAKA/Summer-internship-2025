@@ -1,4 +1,5 @@
 import axios from 'axios';
+import {ILoginRequest, IRegisterRequest} from 'types/ServerRequests';
 import {ILoginResponse} from 'types/ServerResponses';
 
 const server = axios.create({
@@ -6,11 +7,12 @@ const server = axios.create({
 });
 
 class API {
-    async login(email: string, password: string) {
-        return server.post<ILoginResponse>('/api/auth/login', {
-            email,
-            password,
-        });
+    async login(body: ILoginRequest) {
+        return server.post<ILoginResponse>('/api/auth/login', body);
+    }
+
+    async register(body: IRegisterRequest) {
+        return server.post('/api/auth/register', body);
     }
 
     saveToken(accessToken: string) {

@@ -1,3 +1,50 @@
+@import 'style';
+
 .AuthPage {
-    
+  display: flex;
+  align-self: center;
+  justify-self: center;
+  align-items: center;
+  flex-direction: column;
+  width: 320px;
+  min-height: 54px;
+  height: 100%;
+    &__form-toggle {
+      display: flex;
+      align-items: center;
+      background-color: $light-gray;
+      max-width: 320px;
+      width: 100%;
+      min-height: 54px;
+      height: 100%;
+      border-radius: 16px;
+      gap: 4px;
+      .AuthPage__form-badge {
+        background: none;
+        border: none;
+        outline: none;
+        color: $text-color;
+        font-family: inherit;
+        padding: 11px 12px;
+        max-width: 154px;
+        width: 100%;
+        min-height: 48px;
+        height: 100%;
+        border-radius: 12px;
+        &--active {
+          background-color: $primary-dark;
+          color: $white;
+        }
+      }
+    }
+    &__logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 60px;
+      width: 100%;
+      max-height: 60px;
+      height: 100%;
+      margin-bottom: 40px;
+    }
 }
