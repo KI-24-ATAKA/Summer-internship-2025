@@ -20,7 +20,10 @@
     "sass": "^1.63.6"
   },
   "devDependencies": {
+    "@babel/core": "^7.0.0",
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@babel/plugin-syntax-flow": "^7.27.1",
+    "@babel/plugin-transform-react-jsx": "^7.27.1",
     "@steroidsjs/eslint-config": "2.1.7",
     "@types/node": "^16.7.13",
     "@types/react": "^18.0.0",
