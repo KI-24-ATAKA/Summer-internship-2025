@@ -12,7 +12,7 @@ import './AuthPage.scss';
 
 export default function AuthPage() {
     const [formType, setFormType] = React.useState<'Login' | 'Registration'>('Login');
-    const auth = useAppSelector((state) => state.auth);
+    const auth = useAppSelector(state => state.auth);
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
@@ -59,7 +59,7 @@ export default function AuthPage() {
             <div className='AuthPage__content'>
                 <div className='AuthPage__logo'>
                     <img
-                        src='/logo.svg'
+                        src='/images/logo.svg'
                         alt='logo'
                     />
                 </div>
