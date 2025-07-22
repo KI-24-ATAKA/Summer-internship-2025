@@ -22,8 +22,10 @@ export default function TextField(props: ITextFieldProps) {
     };
 
     const handleClear = () => {
-        props.setFieldValue!(props.name, '');
-        contentRef.current?.focus();
+        if (props.setFieldValue && props.name) {
+            props.setFieldValue(props.name, '');
+            contentRef.current?.focus();
+        }
     };
 
     const adjustHeight = React.useCallback(() => {

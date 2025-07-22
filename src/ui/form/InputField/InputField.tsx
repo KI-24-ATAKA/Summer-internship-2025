@@ -31,8 +31,10 @@ export default function InputField(props: InputFieldProps) {
     };
 
     const handleClear = () => {
-        props.setFieldValue!(props.name!, '');
-        inputRef.current?.focus();
+        if (props.setFieldValue && props.name) {
+            props.setFieldValue(props.name, '');
+            inputRef.current?.focus();
+        }
     };
 
     const handleShowPassword = () => {
@@ -51,6 +53,7 @@ export default function InputField(props: InputFieldProps) {
             <input
                 ref={inputRef}
                 className='InputField__input'
+                name={props.name}
                 type={inputType}
                 placeholder={props.placeholder}
                 value={props.value}

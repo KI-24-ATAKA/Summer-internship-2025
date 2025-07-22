@@ -6,7 +6,7 @@ import './Button.scss';
 interface IButtonProps {
     type: 'button' | 'submit',
     label: string,
-    variant?: 'fill' | 'outline',
+    variant: 'fill' | 'outline',
     isDisabled?: boolean,
 }
 

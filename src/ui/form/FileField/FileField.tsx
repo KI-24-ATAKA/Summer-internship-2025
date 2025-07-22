@@ -30,9 +30,11 @@ export default function FileField(props: IFileFieldProps) {
     };
 
     const handleRemove = () => {
-        props.setFieldValue!(props.name, '');
-        if (inputRef.current) {
-            inputRef.current.value = '';
+        if (props.setFieldValue) {
+            props.setFieldValue(props.name, '');
+            if (inputRef.current) {
+                inputRef.current.value = '';
+            }
         }
     };
     return (

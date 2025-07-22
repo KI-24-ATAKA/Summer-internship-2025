@@ -44,6 +44,7 @@ export default function AuthPage() {
                     {
                         label: 'Войти',
                         type: 'submit',
+                        variant: 'fill',
                     }
                 }
             />

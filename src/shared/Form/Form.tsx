@@ -1,9 +1,11 @@
 import React from 'react';
 import {useFormik} from 'formik';
 import {ISubmitButtonProps} from 'ui/form/Button/Button';
-import Button from 'ui/form/Button';
 import {FormComponentPropsType} from 'types/FormComponentPropsType';
-import UIConteiner from 'ui/form/UIConteiner';
+import Button from 'ui/form/Button';
+import FileField from 'ui/form/FileField';
+import InputField from 'ui/form/InputField';
+import TextField from 'ui/form/TextField';
 
 import './Form.scss';
 
@@ -33,47 +35,47 @@ export default function Form(props: IFormProps) {
                     switch (UI.type) {
                         case 'TextField':
                             return (
-                                <UIConteiner
-                                    type={UI.type}
-                                    componentProps={{
-                                        ...UI.componentProps,
-                                        value: formik.values[UI.componentProps.name],
-                                        onChange: formik.handleChange,
-                                        onBlur: formik.handleBlur,
-                                        setFieldValue: formik.setFieldValue,
-                                    }}
-                                />
+                                <div className='Form__field'>
+                                    <p className='Form__label'>{UI.componentProps.label}</p>
+                                    <TextField
+                                        {...UI.componentProps}
+                                        value={formik.values[UI.componentProps.name]}
+                                        onBlur={formik.handleBlur}
+                                        onChange={formik.handleChange}
+                                        setFieldValue={formik.setFieldValue}
+                                    />
+                                </div>
                             );
                         case 'InputField':
                             return (
-                                <UIConteiner
-                                    type={UI.type}
-                                    componentProps={{
-                                        ...UI.componentProps,
-                                        value: formik.values[UI.componentProps.name],
-                                        onChange: formik.handleChange,
-                                        onBlur: formik.handleBlur,
-                                        setFieldValue: formik.setFieldValue,
-                                    }}
-                                />
+                                <div className='Form__field'>
+                                    <p className='Form__label'>{UI.componentProps.label}</p>
+                                    <InputField
+                                        {...UI.componentProps}
+                                        value={formik.values[UI.componentProps.name]}
+                                        onBlur={formik.handleBlur}
+                                        onChange={formik.handleChange}
+                                        setFieldValue={formik.setFieldValue}
+                                    />
+                                </div>
                             );
                         case 'FileField':
                             return (
-                                <UIConteiner
-                                    type={UI.type}
-                                    componentProps={{
-                                        ...UI.componentProps,
-                                        value: formik.values[UI.componentProps.name],
-                                        setFieldValue: formik.setFieldValue,
-                                    }}
-                                />
+                                <div className='Form__field'>
+                                    <p className='Form__label'>{UI.componentProps.label}</p>
+                                    <FileField
+                                        {...UI.componentProps}
+                                        value={formik.values[UI.componentProps.name]}
+                                        setFieldValue={formik.setFieldValue}
+                                    />
+                                </div>
                             );
                         case 'Button':
-                            return <UIConteiner {...UI} />;
+                            return <Button {...UI.componentProps} />;
                         default:
                             return null;
-                }
-            })}
+                    }
+                })}
             </div>
             <Button {...props.submitButtonProps} />
         </form>
